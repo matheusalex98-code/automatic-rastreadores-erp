@@ -20,7 +20,20 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 create or replace function e_gestao() returns boolean
-language sql stable as $$ select meu_papel() in ('dono', 'administrativo') $$;
+language sql stable set search_path = public as $$ select meu_papel() in ('dono', 'administrativo') $$;
+
+-- Todo usuário novo ganha um perfil (começa como instalador; a gestão muda o papel)
+create or replace function criar_perfil_novo_usuario() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into perfis (id, nome, telefone)
+  values (new.id, coalesce(new.raw_user_meta_data->>'nome', split_part(new.email, '@', 1)), new.raw_user_meta_data->>'telefone')
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+create trigger ao_criar_usuario after insert on auth.users
+for each row execute function criar_perfil_novo_usuario();
 
 -- Clientes e itens rastreados ---------------------------------------------
 create type perfil_cobranca as enum ('boleto', 'whatsapp');
@@ -92,7 +105,7 @@ create table servico_fotos (
 
 -- Regra: só conclui com as 3 fotos obrigatórias
 create or replace function checar_fotos_obrigatorias() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if new.status = 'concluido' and old.status is distinct from 'concluido' then
     if (select count(distinct tipo) from servico_fotos

@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Sem as variáveis do Supabase, as telas usam os dados fictícios de `src/lib/dados.ts`.
+Projeto Supabase: `vxrcyjyheotbddiltwpq` (organização Projetos - Matheus Pessoal). A URL e a chave pública já estão em `src/lib/supabase.ts`. Enquanto o login não estiver ligado, as telas usam os dados fictícios de `src/lib/dados.ts`.
 
-Para ligar o banco, copie `.env.example` para `.env` e preencha a URL e a chave pública do projeto Supabase. As chaves secretas (Asaas, service role) ficam somente nos secrets das Edge Functions, nunca no front nem no repositório.
+As chaves secretas (Asaas, service role) ficam somente nos secrets das Edge Functions, nunca no front nem no repositório.
 
 ## Telas
 
@@ -34,10 +34,11 @@ A estrutura está em `supabase/migrations/`. Regras que já ficam no próprio ba
 - Ao concluir uma instalação, a comissão (R$ 100, em `regras_comissao`) é gerada sozinha.
 - Instalador só enxerga os próprios serviços, fotos e comissões (RLS).
 - Cada evento recebido do Asaas fica guardado em `asaas_eventos`, sem processar duas vezes o mesmo.
+- Todo usuário novo ganha um perfil de instalador; a gestão promove para administrativo ou dono.
 
 ## Próximas etapas
 
-1. Criar o projeto Supabase e aplicar a migração.
+1. ~~Criar o projeto Supabase e aplicar a migração.~~ Feito em 17/12/2026.
 2. Login com os três perfis e troca dos dados fictícios pelas consultas reais.
 3. Integração Asaas: cadastro do cliente, assinatura mensal, webhook de pagamento e régua de cobrança.
 4. Importação das planilhas atuais.
