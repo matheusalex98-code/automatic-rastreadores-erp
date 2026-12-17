@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-variation-settings: "wdth" 100; }
+body { @apply bg-neblina text-asfalto antialiased; font-feature-settings: "tnum" 1; }
+
+.wide { font-variation-settings: "wdth" 125; }
+.narrow { font-variation-settings: "wdth" 72; }
+
+:focus-visible { outline: 2px solid #1F3B70; outline-offset: 2px; border-radius: 4px; }
+
+/* Faixa de asfalto da rota do dia */
+.asfalto-faixa {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 22px, transparent 22px 44px) center / 100% 3px no-repeat,
+    #2B3036;
+}
+
+.foto-vazia {
+  background: repeating-linear-gradient(135deg, #F4F5F7 0 10px, #ECEEF1 10px 20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(31,59,112,.45);} 50% { box-shadow: 0 0 0 8px rgba(31,59,112,0);} }
+.pulso { animation: pulso 2.4s ease-in-out infinite; }
